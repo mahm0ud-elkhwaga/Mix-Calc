@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة توافق خلط الأسمدة والمنظمات</title>
+<meta name="claude:search" content="أداة عربية لفحص توافق وتضاد خلط الأسمدة والأحماض والأحماض الأمينية والطحالب ومنظمات النمو في خزان الرش. تحتوي حاسبة بإدخال المركبات والجرعة وEC الماء وحرارته، وجدول توافق بين 24 فئة. تشبه جداول توافق الخلط الزراعية.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1fbf4;--card:#fff;--tx:#12372a;--mut:#5b7a6c;--p:#0b8f7a;--p2:#7ed957;--or:#ff9f1c;--g:#d5f6dc;--gt:#0a7a35;--y:#fff0c2;--yt:#8a5a00;--r:#ffd9df;--rt:#b3122e;--bd:#cfe9d8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1f19;--card:#14302594;--tx:#e6f7ee;--mut:#9cc3b1;--g:#14452a;--gt:#8ff0b0;--y:#4a3a0a;--yt:#ffd36b;--r:#4d1520;--rt:#ff9aab;--bd:#245442}}
+:root[data-theme=dark]{--bg:#0d1f19;--card:#143025;--tx:#e6f7ee;--mut:#9cc3b1;--g:#14452a;--gt:#8ff0b0;--y:#4a3a0a;--yt:#ffd36b;--r:#4d1520;--rt:#ff9aab;--bd:#245442}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.7}
+header{background:linear-gradient(120deg,var(--p),var(--p2) 70%,var(--or));color:#fff;padding:22px 16px 30px;text-align:center}
+header h1{margin:0;font-size:1.5rem;font-weight:800}header p{margin:4px 0 0;opacity:.95;font-size:.95rem}
+main{max-width:1100px;margin:-16px auto 40px;padding:0 12px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:11px;border:0;border-radius:14px;font:600 1rem Cairo;background:var(--card);color:var(--p);box-shadow:0 2px 8px #0b8f7a22;cursor:pointer}
+.tabs button.on{background:var(--p);color:#fff}
+.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 4px 16px #0b8f7a1f;border:1px solid var(--bd)}
+.card h2{margin:0 0 10px;font-size:1.1rem;color:var(--p)}
+.row{display:grid;grid-template-columns:1fr 84px 76px 36px;gap:6px;margin-bottom:8px}
+select,input{font:inherit;padding:9px;border:1.5px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);min-width:0;width:100%}
+select:focus,input:focus,button:focus-visible{outline:3px solid var(--or);outline-offset:1px}
+.lbl{font-size:.78rem;color:var(--mut)}
+.env{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.btn{padding:11px 16px;border:0;border-radius:12px;font:700 1rem Cairo;cursor:pointer;color:#fff;background:linear-gradient(120deg,var(--p),#19b394)}
+.btn.s{background:var(--or)}.x{background:var(--r);color:var(--rt);border:0;border-radius:10px;font-weight:800;cursor:pointer}
+.v{padding:14px;border-radius:14px;font-weight:800;font-size:1.15rem;text-align:center;margin-bottom:10px}
+.g{background:var(--g);color:var(--gt)}.y{background:var(--y);color:var(--yt)}.r{background:var(--r);color:var(--rt)}
+.it{padding:9px 11px;border-radius:10px;margin:6px 0;font-size:.93rem}
+.it b{display:block}ol{padding-inline-start:22px;margin:6px 0}
+.wrap{overflow:auto;max-height:68vh;border-radius:12px;border:1px solid var(--bd)}
+table{border-collapse:separate;border-spacing:0;font-size:.74rem;text-align:center}
+th,td{padding:6px 7px;border-bottom:1px solid var(--bd);border-inline-start:1px solid var(--bd);min-width:68px;white-space:nowrap}
+thead th{position:sticky;top:0;background:var(--p);color:#fff;z-index:2}
+tbody th{position:sticky;right:0;background:var(--p2);color:#0b3d1c;z-index:1;text-align:right}
+thead th:first-child{right:0;z-index:3}
+.u{background:#e4e7ea;color:#4a5560}:root[data-theme=dark] .u{background:#33383d;color:#c6ccd2}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .u{background:#33383d;color:#c6ccd2}}td.g,td.y,td.r,td.u{font-weight:800}
+small.n{display:block;color:var(--mut);margin-top:10px;font-size:.8rem}
+@media(max-width:520px){.row{grid-template-columns:1fr 70px 62px 34px}header h1{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<header><h1>🧪 حاسبة توافق الخلط</h1><p>أسمدة • أحماض • أحماض أمينية • طحالب • منظمات نمو</p></header>
+<main>
+<div class="tabs"><button id="t1" class="on">الحاسبة</button><button id="t2">جدول التوافق</button><button id="t3">⚙️ الإعدادات</button></div>
+<section id="p1">
+<div class="card"><h2>المركبات المراد خلطها</h2>
+<div class="lbl" style="display:grid;grid-template-columns:1fr 84px 76px 36px;gap:6px;margin-bottom:4px"><span>المركب</span><span>جم/لتر خلطة</span><span>% العنصر</span><span></span></div>
+<div id="rows"></div>
+<button class="btn s" id="add">+ إضافة مركب</button>
+<div class="env"><label>EC الماء (dS/m)<input id="ec" type="number" step="0.1" min="0" value="0.5"></label><label>حرارة الماء (°م)<input id="tp" type="number" step="1" value="25"></label><label>المساحة (فدان)<input id="ar" type="number" step="0.5" min="0.1" value="1"></label><label>تصريف الشبكة (م³/ساعة/فدان)<input id="fl" type="number" step="0.5" min="1" value="13"></label><label>حجم الخلطة بالخزان (لتر)<input id="tv" type="number" step="10" min="1" value="200"></label></div>
+<button class="btn" id="go" style="width:100%">احسب التوافق</button></div>
+<div id="out"></div>
+</section>
+<section id="p2" hidden><div class="card"><h2>جدول التوافق بين الفئات</h2>
+<p class="lbl">يعرض الخلية الأسوأ بين مركبات الفئتين. اضغط الخلية لمعرفة السبب. الرمادي = لا توجد بيانات كافية.</p>
+<div class="wrap"><table id="mx"></table></div><div id="why"></div></div></section>
+<section id="p3" hidden><div class="card"><h2>⚙️ الإعدادات</h2><div class="env"><label>المظهر<select id="sTh"><option value="auto">تلقائي</option><option value="light">فاتح</option><option value="dark">داكن</option></select></label><label>حجم الخط (%)<input id="sFs" type="number" min="70" max="160" step="5"></label><label>التصريف الافتراضي (م³/ساعة/فدان)<input id="sFl" type="number" min="1" step="0.5"></label><label>حجم الخلطة الافتراضي (لتر)<input id="sTv" type="number" min="1" step="10"></label><label>المساحة الافتراضية (فدان)<input id="sAr" type="number" min="0.1" step="0.5"></label><label>أقصى EC لماء الري أثناء الحقن (dS/م)<input id="sEc" type="number" min="0.5" step="0.1"></label><label>مستوى الحذر<select id="sSt"><option value="0">عادي</option><option value="1">متحفظ (الشرطي يُعامل كتضاد)</option></select></label></div><button class="btn" id="sSave" style="width:100%">حفظ الإعدادات</button></div><div class="card"><h2>💾 النسخ الاحتياطي</h2><p class="lbl">اضغط تصدير ثم انسخ النص واحفظه في ملاحظات أو أرسله لنفسك. لاستعادة بياناتك الصق النص واضغط استيراد.</p><textarea id="bk" rows="5" style="width:100%;direction:ltr;font:inherit;padding:8px;border:1.5px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)"></textarea><div class="env"><button class="btn" id="bEx">تصدير</button><button class="btn s" id="bIm">استيراد</button></div><div id="bMsg" class="lbl"></div><button class="x" id="bClr" style="width:100%;padding:10px;margin-top:8px">مسح كل البيانات المحفوظة</button></div></section>
+<small class="n">⚠️ الأداة تعتمد على قواعد كيميائية عامة وليست بديلًا لاختبار الجرة (Jar Test) قبل الخلط على نطاق واسع. النتائج تتأثر بالتركيز ودرجة pH ونوع التركيبة.</small>
+</main>
+<script>
+// فئة: [الاسم، ترتيب الإضافة، [مركب: الاسم، الصيغة، %، العنصر، الوسوم، الكتلة المولية]]
+const C=[
+["نيتروجينية",5,[["نترات الأمونيوم","NH₄NO₃",34.5,"N","nh4 no3 endo"],["كبريتات الأمونيوم","(NH₄)₂SO₄",21,"N","nh4 so4",132],["يوريا","CO(NH₂)₂",46,"N","endo"]]],
+["فسفورية",5,[["فوسفات أحادي الأمونيوم MAP","NH₄H₂PO₄",61,"P₂O₅","nh4 po4"],["فوسفات أحادي البوتاسيوم MKP","KH₂PO₄",52,"P₂O₅","po4"]]],
+["بوتاسية",5,[["كبريتات البوتاسيوم","K₂SO₄",50,"K₂O","so4 lowsol",174],["نترات البوتاسيوم","KNO₃",46,"K₂O","no3 endo"]]],
+["كالسيومية",8,[["نترات الكالسيوم","Ca(NO₃)₂·4H₂O",26.5,"CaO","ca no3",236],["كلوريد الكالسيوم","CaCl₂",36,"Ca","ca",111]]],
+["مغنسيومية",5,[["كبريتات المغنسيوم","MgSO₄·7H₂O",16,"MgO","mg so4",246],["نترات المغنسيوم","Mg(NO₃)₂",15.5,"MgO","mg no3"]]],
+["كبريتية",6,[["كبريت ميكروني","S",80,"S","sx"],["بولي سلفيد الكالسيوم","CaSₓ",22,"S","ca ps sx al"],["ثيوكبريتات الأمونيوم","(NH₄)₂S₂O₃",26,"S","nh4"]]],
+["حديدية",6,[["كبريتات الحديدوز","FeSO₄·7H₂O",19,"Fe","tm so4",278]]],
+["نحاسية",6,[["كبريتات النحاس","CuSO₄·5H₂O",25,"Cu","tm cu so4",250],["أوكسي كلوريد النحاس","Cu₂(OH)₃Cl",50,"Cu","cu"]]],
+["منجنيزية",6,[["كبريتات المنجنيز","MnSO₄·H₂O",32,"Mn","tm so4",169]]],
+["زنكية",6,[["كبريتات الزنك","ZnSO₄·7H₂O",22,"Zn","tm so4",288]]],
+["بورونية",6,[["حمض البوريك","H₃BO₃",17,"B",""],["البوراكس","Na₂B₄O₇·10H₂O",11,"B","al"]]],
+["موليبدنية",6,[["موليبدات الأمونيوم","(NH₄)₆Mo₇O₂₄",54,"Mo","mo nh4"],["موليبدات الصوديوم","Na₂MoO₄",39,"Mo","mo"]]],
+["سليكونية",9,[["سيليكات البوتاسيوم","K₂SiO₃",25,"SiO₂","si al"]]],
+["أحماض عضوية",2,[["حمض الهيوميك (هيومات)","C₉H₉NO₆ (تقريبي)",12,"حمض","hum al"],["حمض الفولفيك","C₁₄H₁₂O₈ (تقريبي)",10,"حمض","ful"],["حمض الستريك","C₆H₈O₇",100,"حمض","oa cit"],["حمض الأسكوربيك","C₆H₈O₆",100,"حمض","oa red"],["حمض السلسليك","C₇H₆O₃",100,"حمض","oa"],["حمض الأسيتيك","CH₃COOH",100,"حمض","oa"]]],
+["أحماض معدنية",1,[["حمض الفوسفوريك","H₃PO₄",61,"P₂O₅","ac po4"],["حمض النيتريك","HNO₃",22,"N","ac no3"],["حمض الكبريتيك","H₂SO₄",98,"H₂SO₄","ac so4",98]]],
+["أحماض أمينية",4,[["أحماض أمينية حرة (خليط)","—",12,"N","aa"],["أرجينين","C₆H₁₄N₄O₂",32,"N","aa"],["ميثيونين","C₅H₁₁NO₂S",100,"حمض","aa"]]],
+["طحالب بحرية",7,[["أسكوفيليوم نيدوزم","Ascophyllum nodosum",100,"مستخلص","alg al"],["مستخلص كلب سائل","Kelp",100,"مستخلص","alg"]]],
+["أوكسينات",9,[["IAA","C₁₀H₉NO₂",100,"مادة","au gr"],["IBA","C₁₂H₁₃NO₂",100,"مادة","au gr"],["NAA","C₁₂H₁₀O₂",100,"مادة","au gr"]]],
+["سيتوكينينات",9,[["كينتين","C₁₀H₉N₅O",100,"مادة","cy gr"],["6-BAP","C₁₂H₁₁N₅",100,"مادة","cy gr"],["CPPU","C₁₂H₁₀ClN₃O",100,"مادة","cy gr"]]],
+["جبريلينات",9,[["GA₃","C₁₉H₂₂O₆",100,"مادة","gb gr"],["GA₄₊₇","C₁₉H₂₄O₅",100,"مادة","gb gr"]]],
+["منظمات نمو خضري",9,[["تراياكونتانول","C₃₀H₆₂O",100,"مادة","vg gr"],["براسينوستيرويدات","C₂₈H₄₈O₆",100,"مادة","vg gr"]]],
+["محفزات الشيخوخة",10,[["حمض الجاسمونيك","C₁₂H₁₈O₃",100,"مادة","sn"],["ABA","C₁₅H₂₀O₄",100,"مادة","sn"],["دامينوزايد","C₆H₁₂N₂O₃",100,"مادة","sn"],["إيثيفون","C₂H₆ClO₃P",39,"مادة","sn eth"]]],
+["مخلبيات",4,[["Fe-EDTA","C₁₀H₁₂FeN₂NaO₈",13,"Fe","ch chp"],["Fe-EDDHA","C₁₈H₁₆FeN₂NaO₆",6,"Fe","ch"],["Zn-EDTA","C₁₀H₁₂N₂O₈ZnNa₂",14,"Zn","ch chp"],["Cu-EDTA","C₁₀H₁₂CuN₂Na₂O₈",15,"Cu","ch chp"],["Mn-EDTA","C₁₀H₁₂MnN₂Na₂O₈",13,"Mn","ch chp"]]],
+["ناشرات ومبللات",11,[["ناشر/مبلل غير أيوني","Alkyl-EO",100,"مادة","sf"],["سيليكون ناشر","Organosilicone",100,"مادة","sf"],["زيت معدني","Paraffinic oil",100,"مادة","oil"]]]
+];
+// قاعدة: [وسم1، وسم2، المستوى(1 بشروط/2 متضاد)، السبب، جبس]
+const R=[
+["ca","po4",2,"ترسب فوسفات الكالسيوم غير الذائب"],
+["ca","so4",1,"ترسب الجبس (كبريتات الكالسيوم) عند التركيز العالي",1],
+["ca","si",2,"ترسب سيليكات الكالسيوم"],
+["ca","hum",1,"تلبد الهيومات مع الكالسيوم"],
+["ca","cit",1,"سترات الكالسيوم قليلة الذوبان"],["ca","oxa",2,"ترسب أكسالات الكالسيوم غير الذائب"],["ca","co3",2,"ترسب كربونات الكالسيوم"],["mg","co3",2,"ترسب كربونات المغنسيوم"],["tm","co3",2,"ترسب كربونات وهيدروكسيدات المعادن"],["tm","al",1,"ترسب هيدروكسيدات المعادن في الوسط القلوي"],["ac","co3",2,"تصاعد CO₂ وتعادل الحمض"],["ts","ac",2,"تحلل الثيوكبريتات وترسب الكبريت وغاز SO₂"],
+["ca","alg",1,"تجلّط الألجينات بالكالسيوم عند التركيز العالي"],
+["mg","po4",1,"ترسب فوسفات المغنسيوم عند pH أعلى من 6 أو حرارة مرتفعة"],
+["mg","si",2,"ترسب سيليكات المغنسيوم"],
+["tm","po4",2,"ترسب فوسفات المعادن (حديد/نحاس/منجنيز/زنك)"],
+["tm","si",2,"ترسب سيليكات المعادن"],
+["tm","ps",2,"ترسب كبريتيدات المعادن"],
+["tm","hum",1,"ارتباط الهيومات بالمعادن وترسبها"],
+["cu","ac",1,"ذوبان زائد للنحاس وخطر سمية نباتية في الوسط الحمضي"],
+["cu","aa",1,"تخليب النحاس بالأحماض الأمينية يرفع امتصاصه وخطر الحرق"],
+["cu","red",2,"اختزال النحاس بالأسكوربيك وفقد فاعليته"],
+["cu","mo",1,"احتمال ترسب موليبدات النحاس"],
+["cu","oil",1,"خطر سمية نباتية للنحاس مع الزيوت"],
+["si","ac",2,"تهلّم السيليكا وفقد الذوبان"],
+["si","oa",2,"تهلّم السيليكا مع الأحماض العضوية"],
+["ac","hum",2,"ترسب حمض الهيوميك في الحموضة الشديدة"],
+["ac","ps",2,"تصاعد غاز كبريتيد الهيدروجين السام"],
+["ac","alg",1,"ترسب الألجينات في الحموضة الشديدة"],
+["ac","chp",1,"ضعف ثبات المخلبيات في الحموضة الشديدة"],
+["ac","mo",1,"تحول الموليبدات في الوسط شديد الحموضة"],
+["ac","al",1,"تعادل الحمض مع المنتج القلوي وتغير pH مفاجئ"],
+["al","nh4",1,"تطاير الأمونيا عند pH أعلى من 8"],
+["al","gb",1,"تحلل الجبريلين في الوسط القلوي"],
+["al","eth",2,"الإيثيفون يتحلل ويطلق الإيثيلين فوق pH 4"],
+["al","chp",1,"مخلبيات EDTA غير ثابتة فوق pH 6.5"],
+["sx","oil",2,"سمية نباتية: الكبريت مع الزيوت"],
+["sn","gr",1,"تضاد فسيولوجي بين محفزات الشيخوخة ومحفزات النمو"]
+];
+const AM={H:1.008,C:12.011,N:14.007,O:15.999,Na:22.99,Mg:24.305,Si:28.086,P:30.974,S:32.06,Cl:35.45,K:39.098,Ca:40.078,Mn:54.938,Fe:55.845,Cu:63.546,Zn:65.38,B:10.81,Mo:95.95};
+const F={N:["N",14.007],P2O5:["P",70.97],K2O:["K",47.1],CaO:["Ca",56.08],MgO:["Mg",40.3],S:["S",32.06],Fe:["Fe",55.845],Cu:["Cu",63.546],Mn:["Mn",54.938],Zn:["Zn",65.38],B:["B",10.81],Mo:["Mo",95.95],SiO2:["Si",60.08]},DK=Object.keys(F);
+const sub=s=>s.replace(/([A-Za-z)])(\d+)/g,(m,a,b)=>a+b.replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]));
+const OX={NH4:'N −3',NO3:'N +5',SO4:'S +6',Cl:'Cl −1',H2PO4:'P +5',HPO4:'P +5',PO4:'P +5',P3O10:'P +5',CO3:'C +4',HCO3:'C +4',S2O3:'S +2 (متوسط)',MoO4:'Mo +6',Mo7O24:'Mo +6',SiO3:'Si +4',B4O7:'B +3',B8O13:'B +3',OH:'O −2، H +1',O:'O −2',HCOO:'C +2',CH3COO:'C 0 (متوسط)',Sx:'S −2 (متوسط)'};
+const A={Ca:'ca',Mg:'mg',NH4:'nh4',NO3:'no3',SO4:'so4',H2PO4:'po4',HPO4:'po4',PO4:'po4',P3O10:'po4',Fe:'tm',Cu:'tm cu',Mn:'tm',Zn:'tm',MoO4:'mo',Mo7O24:'mo',SiO3:'si al',CO3:'co3 al',HCO3:'co3 al',OH:'al',B4O7:'al',B8O13:'al',S2O3:'ts',Sx:'ps'};
+const NI={'CO(NH2)2':'N: رقم التأكسد −3|C: رقم التأكسد +4|H: +1|O: −2','H3BO3':'B: رقم التأكسد +3|H: +1|O: −2','S':'S: رقم التأكسد 0 (عنصري)','H2SiO3':'Si: رقم التأكسد +4|H: +1|O: −2','Cu2O':'Cu: رقم التأكسد +1 (تكافؤ 1)|O: −2','CuO':'Cu: رقم التأكسد +2 (تكافؤ 2)|O: −2','Cu(OH)2':'Cu: رقم التأكسد +2 (تكافؤ 2)|O: −2|H: +1','Cu2(OH)3Cl':'Cu: رقم التأكسد +2 (تكافؤ 2)|O: −2|H: +1|Cl: −1','MnO':'Mn: رقم التأكسد +2 (تكافؤ 2)|O: −2','ZnO':'Zn: رقم التأكسد +2 (تكافؤ 2)|O: −2'};
+const PR={'ac|al':'ماء (تعادل وتغير pH)','ca|hum':'هيومات الكالسيوم (راسب/تلبد)','tm|hum':'هيومات المعدن (راسب)','ca|cit':'سترات الكالسيوم (راسب)','ca|alg':'ألجينات الكالسيوم (جل)','ac|hum':'حمض الهيوميك (راسب)','ac|alg':'حمض الألجينيك (راسب)','cu|aa':'مخلب النحاس مع الحمض الأميني','cu|mo':'موليبدات النحاس CuMoO₄ (راسب)','ac|mo':'متعدد موليبدات Mo₇O₂₄⁶⁻','ac|chp':'حمض EDTA (راسب) وتحرر الحديد','al|chp':'هيدروكسيد الحديديك (راسب) وفقد المخلب','ca|po4':'فوسفات الكالسيوم الثلاثي Ca₃(PO₄)₂ (راسب أبيض)','ca|so4':'الجبس CaSO₄·2H₂O (راسب)','ca|co3':'كربونات الكالسيوم CaCO₃ (راسب)','ca|oxa':'أكسالات الكالسيوم CaC₂O₄ (راسب)','ca|si':'سيليكات الكالسيوم CaSiO₃ (راسب)','mg|po4':'فوسفات المغنسيوم Mg₃(PO₄)₂ (راسب)','mg|co3':'كربونات المغنسيوم MgCO₃ (راسب)','tm|po4':'فوسفات المعدن (راسب)','tm|ps':'كبريتيد المعدن MS (راسب أسود)','tm|al':'هيدروكسيد المعدن M(OH)₂ (راسب)','ac|ps':'غاز كبريتيد الهيدروجين H₂S السام','ac|co3':'غاز CO₂ + ماء','ts|ac':'كبريت عنصري + غاز SO₂','si|ac':'جل السيليكا SiO₂·H₂O','al|nh4':'غاز النشادر NH₃','al|eth':'غاز الإيثيلين C₂H₄','cu|red':'نحاس أحادي Cu⁺ + أسكوربيك مؤكسد'};
+OX.C2O4='C +3';
+const gc=(a,b)=>b?gc(b,a%b):a,pt=(b,n)=>n==1?b:(/^[A-Z][a-z]?$/.test(b)?b+n:'('+b+')'+n),sl=(c,a)=>{const g=gc(Math.abs(c.z),Math.abs(a.z));return pt(c.b,Math.abs(a.z)/g)+pt(a.b,Math.abs(c.z)/g)};
+function bal(re,pr){const sp=[...re,...pr],at=sp.map(atoms),els=[...new Set(at.flatMap(o=>Object.keys(o)))],n=sp.length,M=els.map(e=>sp.map((s,i)=>(i<re.length?1:-1)*(at[i][e]||0))),pc=[];let r=0;
+ for(let c=0;c<n&&r<M.length;c++){let p=r;for(let i=r;i<M.length;i++)if(Math.abs(M[i][c])>Math.abs(M[p][c]))p=i;if(Math.abs(M[p][c])<1e-9)continue;[M[r],M[p]]=[M[p],M[r]];const d=M[r][c];M[r]=M[r].map(v=>v/d);M.forEach((row,i)=>{if(i!=r){const f=row[c];if(f)M[i]=row.map((v,j)=>v-f*M[r][j])}});pc.push(c);r++}
+ const fr=[...Array(n).keys()].filter(c=>!pc.includes(c));if(fr.length!=1)return null;
+ const x=Array(n).fill(0);x[fr[0]]=1;pc.forEach((c,i)=>x[c]=-M[i][fr[0]]);
+ for(let m=1;m<=24;m++){const y=x.map(v=>v*m);if(y.every(v=>Math.abs(v-Math.round(v))<1e-6)){const z=y.map(Math.round);return z.every(v=>v>0)?z:null}}return null}
+const AG={PO4:['H2PO4','HPO4','PO4'],SO4:['SO4'],CO3:['CO3','HCO3'],SiO3:['SiO3'],C2O4:['C2O4']},BS={H2PO4:['PO4',-3],HPO4:['PO4',-3],HCO3:['CO3',-2]},FAM={'ca|po4':['Ca','PO4'],'ca|so4':['Ca','SO4'],'ca|co3':['Ca','CO3'],'ca|si':['Ca','SiO3'],'ca|oxa':['Ca','C2O4'],'mg|po4':['Mg','PO4'],'mg|co3':['Mg','CO3'],'mg|si':['Mg','SiO3'],'tm|po4':['tm','PO4'],'tm|co3':['tm','CO3']};
+function rx(a,b,k){const fm=x=>x.fr&&!/^\d/.test(x.fr)?x.fr.split('.')[0]:null,ct=x=>x.ions.filter(i=>i.z>0),an=x=>x.ions.filter(i=>i.z<0),H={b:'H',z:1};
+ let re,pr;if(!fm(a)||!fm(b))return null;
+ if(FAM[k]){const [cs,ag]=FAM[k];
+  for(const [s,x] of [[a,b],[b,a]]){const Cc=ct(s).find(i=>cs=='tm'?['Fe','Cu','Mn','Zn'].includes(i.b):i.b==cs),Xa=an(x).find(i=>AG[ag].includes(i.b));
+   if(Cc&&Xa&&ct(s).length==1&&an(s).length==1&&an(s)[0].b!='Sx'&&ct(x).length==1){const AA=an(s)[0],CB=ct(x)[0],Xb=BS[Xa.b]?{b:BS[Xa.b][0],z:BS[Xa.b][1]}:Xa;
+    pr=[sl(Cc,Xb),sl(CB,AA)];if(Xa.b=='HCO3')pr.push('CO2','H2O');else if(BS[Xa.b])pr.push(sl(H,AA));re=[fm(s),fm(x)];break}}
+ }else{const ac=a.t.has('ac')?a:b.t.has('ac')?b:null,o=ac==a?b:a;
+  if(ac&&ct(ac).length==1&&an(ac).length==1&&ct(o).length==1){const AA=an(ac)[0],CB=ct(o)[0];
+   if(k=='ac|co3'&&an(o).some(i=>/CO3/.test(i.b)))pr=[sl(CB,AA),'CO2','H2O'];
+   else if(k=='ts|ac'&&an(o).some(i=>i.b=='S2O3'))pr=[sl(CB,AA),'S.SO2','H2O'];
+   else if(k=='ac|ps'&&an(o).some(i=>i.b=='Sx'))pr=[sl(CB,AA),'H2S','S'];
+   else if(k=='si|ac'&&an(o).some(i=>i.b=='SiO3'))pr=[sl(CB,AA),'SiO2','H2O'];
+   if(pr)re=[fm(ac),fm(o)]}}
+ if(!pr||!re)return null;const z=bal(re,pr);if(!z)return null;
+ const g={CO2:'↑',H2S:'↑',SO2:'↑',S:'↓',SiO2:'↓'},t=(s,c)=>s=='S.SO2'?(c>1?c:'')+'S↓ + '+(c>1?c:'')+'SO₂↑':(c>1?c:'')+sub(s);
+ return re.map((s,i)=>t(s,z[i])).join(' + ')+' → '+pr.map((s,i)=>t(s,z[re.length+i])+(i==0&&FAM[k]?'↓':g[s]||'')).join(' + ')}
+function eqs(k,ps){const o=[];ps.forEach(c=>{const m=rx(c.a,c.b,k);if(m&&!o.includes(m))o.push(m)});return o.concat([EQ[k]||'لا توجد معادلة ترسيب: التأثير فسيولوجي أو في الثبات']).join('<br>')}
+const EQ={'ac|al':'H⁺ + OH⁻ → H₂O','ca|hum':'Ca²⁺ + 2Hum⁻ → Ca(Hum)₂↓','tm|hum':'M²⁺ + 2Hum⁻ → M(Hum)₂↓','ca|cit':'3Ca²⁺ + 2C₆H₅O₇³⁻ → Ca₃(C₆H₅O₇)₂↓','ca|alg':'Ca²⁺ + 2Alg⁻ → Ca(Alg)₂ (جل)','ac|hum':'Hum⁻ + H⁺ → HHum↓','ac|alg':'Alg⁻ + H⁺ → HAlg↓','cu|aa':'Cu²⁺ + 2H₂NCH₂COO⁻ → Cu(H₂NCH₂COO)₂','cu|mo':'Cu²⁺ + MoO₄²⁻ → CuMoO₄↓','ac|mo':'7MoO₄²⁻ + 8H⁺ → Mo₇O₂₄⁶⁻ + 4H₂O','ac|chp':'[Fe-EDTA]⁻ + H⁺ → H-EDTA↓ + Fe³⁺','al|chp':'[Fe-EDTA]⁻ + 3OH⁻ → Fe(OH)₃↓ + EDTA⁴⁻','ca|po4':'3Ca²⁺ + 2PO₄³⁻ → Ca₃(PO₄)₂↓','ca|so4':'Ca²⁺ + SO₄²⁻ + 2H₂O ⇌ CaSO₄·2H₂O↓','ca|co3':'Ca²⁺ + CO₃²⁻ → CaCO₃↓','ca|oxa':'Ca²⁺ + C₂O₄²⁻ → CaC₂O₄↓','ca|si':'Ca²⁺ + SiO₃²⁻ → CaSiO₃↓','mg|po4':'3Mg²⁺ + 2PO₄³⁻ → Mg₃(PO₄)₂↓','mg|co3':'Mg²⁺ + CO₃²⁻ → MgCO₃↓','tm|po4':'Fe³⁺ + PO₄³⁻ → FePO₄↓ ، 3Zn²⁺ + 2PO₄³⁻ → Zn₃(PO₄)₂↓','tm|ps':'M²⁺ + S²⁻ → MS↓','tm|al':'M²⁺ + 2OH⁻ → M(OH)₂↓','ac|ps':'S²⁻ + 2H⁺ → H₂S↑','ac|co3':'CO₃²⁻ + 2H⁺ → CO₂↑ + H₂O','ts|ac':'S₂O₃²⁻ + 2H⁺ → S↓ + SO₂↑ + H₂O','si|ac':'SiO₃²⁻ + 2H⁺ → SiO₂·H₂O (جل)','al|nh4':'NH₄⁺ + OH⁻ → NH₃↑ + H₂O','al|eth':'ClCH₂CH₂PO₃H₂ + OH⁻ → C₂H₄↑ + H₂PO₄⁻ + Cl⁻','cu|red':'2Cu²⁺ + C₆H₈O₆ → 2Cu⁺ + C₆H₆O₆ + 2H⁺'};
+function atoms(f){const tot={};f.split('.').forEach(part=>{let k=1;const m=part.match(/^(\d+)(.*)/);if(m){k=+m[1];part=m[2]}
+ const st=[{}],re=/([A-Z][a-z]?)(\d*)|(\()|\)(\d*)/g;let t;
+ while(t=re.exec(part)){const s=st[st.length-1];if(t[1])s[t[1]]=(s[t[1]]||0)+(+t[2]||1);else if(t[3])st.push({});else{const o=st.pop(),c=+t[4]||1,p=st[st.length-1];for(const e in o)p[e]=(p[e]||0)+o[e]*c}}
+ for(const e in st[0])tot[e]=(tot[e]||0)+st[0][e]*k});return tot}
+// السطر: الفئات(حروف a..)؛ عربي؛ إنجليزي؛ الصيغة؛ الأيونات؛ وسوم؛ العنصر؛ النسبة؛ الدليل الملحي
+const D=`a;اليوريا;Urea;CO(NH2)2;;endo ok;;;75.4
+a;نترات الأمونيوم;Ammonium Nitrate;NH4NO3;NH4+1 NO3-1;endo;;;104.7
+af;سلفات الأمونيوم;Ammonium Sulfate;(NH4)2SO4;2NH4+1 SO4-2;;;;88.3
+a;نترات الكالسيوم والأمونيوم CAN;Calcium Ammonium Nitrate;5Ca(NO3)2.NH4NO3.10H2O;5Ca+2 NH4+1 11NO3-1;;;;
+ad;نترات الكالسيوم;Calcium Nitrate;Ca(NO3)2.4H2O;Ca+2 2NO3-1;;;;52.5
+ac;نترات البوتاسيوم;Potassium Nitrate;KNO3;K+1 NO3-1;endo;;;73.6
+ae;نترات المغنسيوم;Magnesium Nitrate;Mg(NO3)2.6H2O;Mg+2 2NO3-1;;;;
+ab;فوسفات أحادي الأمونيوم MAP;Monoammonium Phosphate;NH4H2PO4;NH4+1 H2PO4-1;;;;29.9
+ab;فوسفات ثنائي الأمونيوم DAP;Diammonium Phosphate;(NH4)2HPO4;2NH4+1 HPO4-2;;;;34.2
+af;ثيوسلفات الأمونيوم ATS;Ammonium Thiosulfate;(NH4)2S2O3;2NH4+1 S2O3-2;;;;
+a;محاليل اليوريا ونترات الأمونيوم UAN;Urea Ammonium Nitrate;;;nh4 no3;N;32;
+b;سوبر فوسفات أحادي SSP;Single Superphosphate;Ca(H2PO4)2.H2O;Ca+2 2H2PO4-1;ins;P2O5;18;7.8
+b;سوبر فوسفات ثلاثي TSP;Triple Superphosphate;Ca(H2PO4)2.H2O;Ca+2 2H2PO4-1;ins;P2O5;46;10.1
+bc;فوسفات أحادي البوتاسيوم MKP;Monopotassium Phosphate;KH2PO4;K+1 H2PO4-1;;;;
+bo;حمض الفوسفوريك;Phosphoric Acid;H3PO4;3H+1 PO4-3;ac;P2O5;61;
+ab;فوسفات الأمونيوم المتعدد APP;Ammonium Polyphosphate;(NH4)5P3O10;5NH4+1 P3O10-5;;;;
+bc;فوسفات ثنائي البوتاسيوم DKP;Dipotassium Phosphate;K2HPO4;2K+1 HPO4-2;;;;
+c;كلوريد البوتاسيوم MOP;Potassium Chloride;KCl;K+1 Cl-1;;;;116.3
+cf;كبريتات البوتاسيوم SOP;Potassium Sulfate;K2SO4;2K+1 SO4-2;lowsol;;;46.1
+c;كربونات البوتاسيوم;Potassium Carbonate;K2CO3;2K+1 CO3-2;;;;
+c;بيكربونات البوتاسيوم;Potassium Bicarbonate;KHCO3;K+1 HCO3-1;;;;
+cf;ثيوسلفات البوتاسيوم;Potassium Thiosulfate;K2S2O3;2K+1 S2O3-2;;;;
+df;كبريتات الكالسيوم (جبس زراعي);Calcium Sulfate (Gypsum);CaSO4.2H2O;Ca+2 SO4-2;ins;;;8.1
+d;كلوريد الكالسيوم;Calcium Chloride;CaCl2.2H2O;Ca+2 2Cl-1;;;;
+d;كربونات الكالسيوم;Calcium Carbonate;CaCO3;Ca+2 CO3-2;ins;;;4.7
+d;أكسيد الكالسيوم;Calcium Oxide;CaO;Ca+2 O-2;ins;;;
+d;هيدروكسيد الكالسيوم;Calcium Hydroxide;Ca(OH)2;Ca+2 2OH-1;ins;;;
+d;فورمات الكالسيوم;Calcium Formate;Ca(HCOO)2;Ca+2 2HCOO-1;;;;
+d;أسيتات الكالسيوم;Calcium Acetate;Ca(CH3COO)2;Ca+2 2CH3COO-1;;;;
+ef;كبريتات المغنسيوم;Magnesium Sulfate;MgSO4.7H2O;Mg+2 SO4-2;;;;44.0
+e;كلوريد المغنسيوم;Magnesium Chloride;MgCl2.6H2O;Mg+2 2Cl-1;;;;
+e;أكسيد المغنسيوم;Magnesium Oxide;MgO;Mg+2 O-2;ins;;;
+e;هيدروكسيد المغنسيوم;Magnesium Hydroxide;Mg(OH)2;Mg+2 2OH-1;ins;;;
+e;كربونات المغنسيوم;Magnesium Carbonate;MgCO3;Mg+2 CO3-2;ins;;;
+e;فوسفات المغنسيوم;Magnesium Phosphate;Mg3(PO4)2;3Mg+2 2PO4-3;ins;;;
+f;الكبريت العنصري;Elemental Sulfur;S;;sx;;90;
+df;ثيوسلفات الكالسيوم;Calcium Thiosulfate;CaS2O3;Ca+2 S2O3-2;;;;
+df;متعدد الكبريتيد الكالسيومي;Calcium Polysulfide;CaS5;Ca+2 Sx-2;ps sx al;S;22;
+g;كبريتات الحديدوز;Ferrous Sulfate;FeSO4.7H2O;Fe+2 SO4-2;;;;
+g;كبريتات الحديديك;Ferric Sulfate;Fe2(SO4)3;2Fe+3 3SO4-2;;;;
+g;كلوريد الحديديك;Ferric Chloride;FeCl3;Fe+3 3Cl-1;;;;
+gw;حديد مخلب EDTA;Fe-EDTA;;;ch chp;Fe;13;
+gw;حديد مخلب DTPA;Fe-DTPA;;;ch;Fe;11;
+gw;حديد مخلب EDDHA;Fe-EDDHA;;;ch;Fe;6;
+gw;حديد مخلب EDDHSA;Fe-EDDHSA;;;ch;Fe;6;
+h;كبريتات النحاس;Copper Sulfate;CuSO4.5H2O;Cu+2 SO4-2;;;;
+h;أكسيد النحاسوز;Cuprous Oxide;Cu2O;;cu;;;
+h;أكسيد النحاس الثنائي;Cupric Oxide;CuO;;cu;;;
+h;هيدروكسيد النحاس;Copper Hydroxide;Cu(OH)2;;cu;;;
+h;أوكسي كلوريد النحاس;Copper Oxychloride;Cu2(OH)3Cl;;cu;;;
+hw;نحاس مخلب EDTA;Cu-EDTA;;;ch chp;Cu;15;
+h;جلوكونات النحاس;Copper Gluconate;;;cu;Cu;13;
+i;كبريتات المنجنيز;Manganese Sulfate;MnSO4.H2O;Mn+2 SO4-2;;;;
+i;أكسيد المنجنيز;Manganese Oxide;MnO;;ins;;;
+i;كربونات المنجنيز;Manganese Carbonate;MnCO3;Mn+2 CO3-2;ins;;;
+i;كلوريد المنجنيز;Manganese Chloride;MnCl2.4H2O;Mn+2 2Cl-1;;;;
+iw;منجنيز مخلب EDTA;Mn-EDTA;;;ch chp;Mn;13;
+iw;منجنيز مخلب DTPA;Mn-DTPA;;;ch;Mn;9;
+j;كبريتات الزنك;Zinc Sulfate;ZnSO4.7H2O;Zn+2 SO4-2;;;;
+j;أكسيد الزنك;Zinc Oxide;ZnO;;ins;;;
+j;كلوريد الزنك;Zinc Chloride;ZnCl2;Zn+2 2Cl-1;;;;
+j;نترات الزنك;Zinc Nitrate;Zn(NO3)2.6H2O;Zn+2 2NO3-1;;;;
+j;كربونات الزنك;Zinc Carbonate;ZnCO3;Zn+2 CO3-2;ins;;;
+jw;زنك مخلب EDTA;Zn-EDTA;;;ch chp;Zn;14;
+jw;زنك مخلب DTPA;Zn-DTPA;;;ch;Zn;10;
+j;جلوكونات الزنك;Zinc Gluconate;;;ok;Zn;11;
+k;حمض البوريك;Boric Acid;H3BO3;;ok;;;
+k;البوراكس;Borax;Na2B4O7.10H2O;2Na+1 B4O7-2;;;;
+k;رباعي بورات الصوديوم;Sodium Tetraborate;Na2B4O7;2Na+1 B4O7-2;;;;
+k;ثماني بورات ثنائي الصوديوم (أوكتابورات);Disodium Octaborate;Na2B8O13.4H2O;2Na+1 B8O13-2;;;;
+k;إيثانول أمين البورون;Boron Ethanolamine;;;ok;B;10;
+l;موليبدات الصوديوم;Sodium Molybdate;Na2MoO4.2H2O;2Na+1 MoO4-2;;;;
+l;موليبدات الأمونيوم;Ammonium Molybdate;(NH4)2MoO4;2NH4+1 MoO4-2;;;;
+l;موليبدات الأمونيوم رباعية الهيدرات (هبتاموليبدات);Ammonium Heptamolybdate;(NH4)6Mo7O24.4H2O;6NH4+1 Mo7O24-6;;;;
+m;سيليكات البوتاسيوم;Potassium Silicate;K2SiO3;2K+1 SiO3-2;;;;
+m;سيليكات الصوديوم;Sodium Silicate;Na2SiO3;2Na+1 SiO3-2;;;;
+m;سيليكات الكالسيوم;Calcium Silicate;CaSiO3;Ca+2 SiO3-2;ins;;;
+m;حمض السيليسيك;Silicic Acid;H2SiO3;;si;;;
+m;حمض الأورثوسيليسيك المستقر;Stabilized Orthosilicic Acid;;;;SiO2;2;
+n;حمض الهيوميك;Humic Acid;;;hum al;;12;
+n;حمض الفولفيك;Fulvic Acid;;;ful ok;;10;
+n;حمض الستريك;Citric Acid;C6H8O7;;oa cit;;;
+n;حمض الأسيتيك (الخليك);Acetic Acid;CH3COOH;;oa;;;
+n;حمض الأسكوربيك;Ascorbic Acid;C6H8O6;;oa red;;;
+nv;حمض الساليسيليك;Salicylic Acid;C7H6O3;;oa;;;
+n;حمض الأكساليك;Oxalic Acid;C2H2O4;2H+1 C2O4-2;oa oxa;;;
+n;حمض الماليك;Malic Acid;C4H6O5;;oa;;;
+n;حمض الطرطريك;Tartaric Acid;C4H6O6;;oa;;;
+n;حمض اللاكتيك;Lactic Acid;C3H6O3;;oa;;;
+n;حمض الجلوكونيك;Gluconic Acid;C6H12O7;;oa;;;
+n;مشتقات حمض الجلوكونيك;Gluconic Acid Derivatives;;;oa;;;
+n;حمض الفورميك;Formic Acid;CH2O2;;oa;;;
+n;حمض الجليوكساليك;Glyoxylic Acid;C2H2O3;;oa;;;
+n;حمض السكسينيك;Succinic Acid;C4H6O4;;oa;;;
+n;حمض الجلوتاريك;Glutaric Acid;C5H8O4;;oa;;;
+n;حمض الأديبيك;Adipic Acid;C6H10O4;;oa;;;
+n;حمض الجاليك;Gallic Acid;C7H6O5;;oa;;;
+o;حمض النيتريك;Nitric Acid;HNO3;H+1 NO3-1;ac;N;;
+o;حمض الكبريتيك;Sulfuric Acid;H2SO4;2H+1 SO4-2;ac;H2SO4;98;
+o;حمض الهيدروكلوريك;Hydrochloric Acid;HCl;H+1 Cl-1;ac;HCl;33;`;
+const NEW=new Set([...Array(15).keys(),22]),L=[];
+C.forEach((c,ci)=>{if(!NEW.has(ci))c[2].forEach(x=>L.push({c:ci,n:x[0],f:x[1],p:x[2],e:x[3],t:new Set(x[4].split(" ")),m:x[5],cm:{},ions:[],si:0}))});
+D.split("\n").forEach(l=>{const f=l.split(";"),at=f[3]?atoms(f[3]):{},M=Object.keys(at).reduce((s,e)=>s+(AM[e]||0)*at[e],0),cm={};
+ DK.forEach(k=>cm[k]=M?(at[F[k][0]]||0)*F[k][1]/M*100:0);
+ const e0=f[6]||DK[f[0].charCodeAt(0)-97]||'مادة';if(f[7]&&DK.includes(e0))cm[e0]=+f[7];
+ const ions=f[4]?f[4].split(" ").map(t=>{const m=t.match(/^(\d*)([A-Za-z][A-Za-z0-9]*)([+-]\d)$/);return{n:+m[1]||1,b:m[2],z:+m[3]}}):[];
+ const t=new Set((f[5]||"").split(" ").filter(Boolean));
+ if(!t.has("ins"))ions.forEach(i=>(A[i.b]||"").split(" ").forEach(g=>g&&t.add(g)));
+ [...f[0]].forEach(ch=>{const ci=ch.charCodeAt(0)-97,e=ci<13&&cm[DK[ci]]>0?DK[ci]:e0;
+  L.push({c:ci,n:f[1],f:sub(f[3])+(f[3]?" • ":"")+f[2],k:f[1]+f[3],fr:f[3],p:+(DK.includes(e)?cm[e]:(+f[7]||100)).toFixed(1),e,t,m:M,cm,ions,si:+f[8]||0})})});
+const has=(a,t)=>a.t.has(t);
+function pair(a,b,gy){const o=[];if(a.t.has('ins')||b.t.has('ins'))return o;R.forEach(r=>{if((has(a,r[0])&&has(b,r[1]))||(has(a,r[1])&&has(b,r[0]))){
+ if(r[4]&&gy!=null){if(gy)o.push([2,"تجاوز حد ذوبان الجبس عند هذه التركيزات"])}else o.push([r[2],r[3],r[0]+'|'+r[1]])}});return o}
+const mx=(a,b,gy)=>pair(a,b,gy).reduce((m,x)=>Math.max(m,x[0]),0);
+const $=id=>document.getElementById(id),cls=['g','y','r','u'],nm=['متوافق','بشروط','متضاد','غير مؤكد'],RT=new Set(R.flatMap(r=>[r[0],r[1]])),know=x=>x.ions.length>0||x.t.has('ok')||[...x.t].some(t=>RT.has(t));
+// الجدول
+(function(){let h='<thead><tr><th>الفئة</th>'+C.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>';
+C.forEach((c,i)=>{h+='<tr><th>'+c[0]+'</th>';C.forEach((d,j)=>{let l=0,uk=0;L.forEach(a=>{if(a.c==i)L.forEach(b=>{if(b.c==j&&a!==b){l=Math.max(l,mx(a,b));if(!know(a)||!know(b))uk=1}})});if(!l&&uk)l=3;
+h+='<td class="'+cls[l]+'" data-i="'+i+'" data-j="'+j+'">'+nm[l]+'</td>'});h+='</tr>'});$('mx').innerHTML=h+'</tbody>';
+$('mx').onclick=e=>{const t=e.target;if(!t.dataset.i)return;const i=+t.dataset.i,j=+t.dataset.j,s=new Set();
+L.forEach(a=>{if(a.c==i)L.forEach(b=>{if(b.c==j&&a!==b)pair(a,b).forEach(x=>s.add(nm[x[0]]+': '+a.n+' + '+b.n+' — '+x[1]))})});
+$('why').innerHTML='<div class="card"><b>'+C[i][0]+' × '+C[j][0]+'</b>'+([...s].map(x=>'<div class="it y">'+x+'</div>').join('')||'<div class="it g">لا توجد تعارضات معروفة بين مركبات الفئتين.</div>')+'</div>'}})();
+// الحاسبة
+let rows=[{id:-1,d:'',p:''},{id:-1,d:'',p:''}];
+const sid=x=>x.c+'|'+(x.k||x.n),DS={theme:'auto',fs:100,fl:13,tv:200,ar:1,ecmax:2.5,strict:0},ST=()=>{try{return JSON.parse(localStorage.getItem('mixdata3'))||{}}catch(e){return{}}};
+let S={...DS,...(ST().S||{})};
+{const o=ST();if(Array.isArray(o.rows)&&o.rows.length)rows=o.rows.map(q=>({id:L.findIndex(x=>sid(x)==q.s),d:q.d||'',p:q.p||''}))}
+const snap=()=>{const e={};['ec','tp','ar','fl','tv'].forEach(k=>e[k]=$(k).value);return{v:1,S,rows:rows.map(r=>({s:r.id>=0&&L[r.id]?sid(L[r.id]):null,d:r.d,p:r.p})),env:e}},save=()=>{try{localStorage.setItem('mixdata3',JSON.stringify(snap()))}catch(e){}};
+function opts(sel){return '<option value="-1">— اختر مركبًا —</option>'+C.map((c,ci)=>'<optgroup label="'+c[0]+'">'+L.map((x,i)=>x.c==ci?'<option value="'+i+'"'+(i==sel?' selected':'')+'>'+x.n+' ('+x.f+')</option>':'').join('')+'</optgroup>').join('')}
+function draw(){$('rows').innerHTML=rows.map((r,k)=>'<div class="row"><select data-k="'+k+'" data-f="id">'+opts(r.id)+'</select><input data-k="'+k+'" data-f="d" type="number" min="0" step="0.1" placeholder="اختياري" value="'+r.d+'"><input data-k="'+k+'" data-f="p" type="number" min="0" max="100" step="0.1" value="'+r.p+'"><button class="x" data-del="'+k+'" aria-label="حذف">×</button></div>').join('')}
+$('rows').oninput=e=>{const t=e.target,k=t.dataset.k;if(k==null)return;if(t.dataset.f=='id'){rows[k].id=+t.value;rows[k].p=t.value>=0?L[t.value].p:'';draw()}else rows[k][t.dataset.f]=t.value;save()};
+$('rows').onclick=e=>{const d=e.target.dataset.del;if(d!=null){rows.splice(+d,1);if(!rows.length)rows=[{id:-1,d:'',p:''}];draw();save()}};
+$('add').onclick=()=>{rows.push({id:-1,d:'',p:''});draw();save()};
+$('go').onclick=()=>{
+const ec=+$('ec').value||0,tp=+$('tp').value,use=rows.filter(r=>r.id>=0).map(r=>({x:L[r.id],d:+r.d||0,p:+r.p||0}));
+const seen=new Set(),u=use.filter(o=>{const k=o.x.k||o.x.n;return!seen.has(k)&&seen.add(k)});
+if(u.length<2){$('out').innerHTML='<div class="card"><div class="v y">اختر مركبين على الأقل</div></div>';return}
+// فحص الجبس بالتركيز الفعلي
+const ca=u.filter(o=>has(o.x,'ca')&&o.x.m),so=u.filter(o=>has(o.x,'so4')&&o.x.m);
+let gy=null;if(ca.length&&so.length&&[...ca,...so].every(o=>o.d>0)){const a=ca.reduce((s,o)=>s+o.d/o.x.m,0),b=so.reduce((s,o)=>s+o.d/o.x.m,0);gy=a*b>2e-4}
+const cf=[],unk=[];let top=0;
+for(let i=0;i<u.length;i++)for(let j=i+1;j<u.length;j++){const pr=pair(u[i].x,u[j].x,gy);if(!pr.length&&!(know(u[i].x)&&know(u[j].x)))unk.push(u[i].x.n+' + '+u[j].x.n);pr.forEach(r=>{const lv=S.strict&&r[0]==1?2:r[0];cf.push({a:u[i].x,b:u[j].x,l:lv,r:r[1],k:r[2]});top=Math.max(top,lv)})}
+const W=[];const T=u.map(o=>o.x.t),any=t=>T.some(s=>s.has(t));
+if(ec>=3)W.push([2,'EC الماء '+ec+' مرتفع جدًا: يزيد الترسيب وخطر الحرق. استخدم ماءً أنقى.']);else if(ec>=1.5)W.push([1,'EC الماء '+ec+' مرتفع نسبيًا: ارفع الحذر وأجرِ اختبار الجرة.']);
+if(tp<15&&(any('lowsol')||any('endo')))W.push([1,'الماء بارد ('+tp+'°م): تقل ذائبية كبريتات البوتاسيوم والنترات واليوريا. استخدم ماءً أدفأ.']);
+if(tp>32&&(any('gb')||any('eth')||any('red')))W.push([1,'الماء ساخن ('+tp+'°م): يتحلل الجبريلين والإيثيفون والأسكوربيك أسرع. اخلط ورش مباشرة.']);
+if(any('endo'))W.push([0,'نترات الأمونيوم والبوتاسيوم واليوريا تخفض حرارة المحلول عند الذوبان؛ أذبها أولًا في ماء دافئ.']);
+if(any('ac')&&!any('al'))W.push([0,'pH المتوقع: حمضي (أقل من 4 تقريبًا).']);else if(any('al')&&!any('ac'))W.push([0,'pH المتوقع: قلوي (أعلى من 8 تقريبًا).']);
+else if(any('al')&&any('ac'))W.push([1,'pH غير مستقر: يوجد حمض قوي مع منتج قلوي.']);else W.push([0,'pH المتوقع: بين 4 و7 تقريبًا.']);
+if(gy===false)W.push([0,'الكالسيوم مع الكبريتات: التركيز أقل من حد ترسب الجبس.']);
+const z=u.filter(o=>o.d>0),sp=s=>String(s).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]),cg=i=>(Math.abs(i.z)>1?sp(Math.abs(i.z)):'')+(i.z>0?'⁺':'⁻');
+let X='<div class="card"><h2>الأيونات والتكافؤ وأرقام التأكسد</h2>';
+u.forEach(o=>{if(!o.x.ions.length&&NI[o.x.fr])X+='<div class="it g"><b>'+o.x.n+'</b><span dir="ltr">'+NI[o.x.fr].split('|').join('<br>')+'</span></div>';if(o.x.ions.length)X+='<div class="it g"><b>'+o.x.n+'</b><span dir="ltr">'+o.x.ions.map(i=>(i.n>1?i.n:'')+sub(i.b)+cg(i)+' [تكافؤ '+Math.abs(i.z)+' | '+(OX[i.b]||(i.z>0?i.b+' +'+i.z:i.b))+(/O/.test(i.b)&&!/^(O|OH)$/.test(i.b)?' ، O −2':'')+(/H/.test(i.b)&&i.b!='OH'?' ، H +1':'')+']').join('<br>')+'</span></div>'});
+const sx=u.filter(o=>o.x.si);
+if(sx.length){X+='<h2>الدليل الملحي (NaNO₃ = 100)</h2>'+sx.map(o=>'<div class="it '+(o.x.si>100?'y':'g')+'">'+o.x.n+': '+o.x.si+'</div>').join('');if(sx.some(o=>o.x.si>100))W.push([1,'دليل ملحي أعلى من 100: خطر حرق عند الرش أو الري بتركيز عالٍ.'])}
+const ins=u.filter(o=>o.x.t.has('ins'));if(ins.length)W.push([1,'مركبات غير ذائبة أو ضعيفة الذوبان ('+ins.map(o=>o.x.n).join('، ')+'): لا تصلح للرش الورقي، وتُستخدم للتسميد الأرضي أو كمعلق.']);
+const TT={};z.forEach(o=>DK.forEach(k=>{const v=o.x.cm[k]*o.d*10;if(v>0)TT[k]=(TT[k]||0)+v}));
+if(Object.keys(TT).length){X+='<h2>العناصر الكلية في المحلول (ملجم/لتر)</h2><div class="it g">'+DK.filter(k=>TT[k]).map(k=>sub(k)+': '+TT[k].toFixed(0)).join(' • ')+'</div>';
+ const rt=(a,b)=>TT[a]&&TT[b]?'<div class="it g">'+sub(a)+' : '+sub(b)+' = '+(TT[a]/TT[b]).toFixed(2)+' : 1</div>':'';
+ X+='<h2>نسب العناصر</h2>'+['N|P2O5','N|K2O','K2O|CaO','CaO|MgO','K2O|MgO'].map(s=>rt(...s.split('|'))).join('');
+ if(TT.K2O&&TT.CaO&&TT.K2O/TT.CaO>3)W.push([1,'نسبة K₂O إلى CaO مرتفعة؛ قد يتنافس البوتاسيوم على امتصاص الكالسيوم.'])}
+let meq=0;z.forEach(o=>{if(!o.x.t.has('ins')&&o.x.m)meq+=o.d/o.x.m*1000*o.x.ions.reduce((s,i)=>s+(i.z>0?i.n*i.z:0),0)});
+if(meq){const e2=ec+meq/10;W.push([e2>=3?2:e2>=2?1:0,'EC المحلول النهائي التقريبي: '+e2.toFixed(2)+' dS/م (الماء '+ec+' + الأسمدة '+(meq/10).toFixed(2)+').'])}
+X+='</div><div class="card"><h2>معادلة الخلط ونواتجه</h2><b>١) تأين كل مركب عند الذوبان</b>';
+u.forEach(o=>{const x=o.x,fm=sub(x.fr||'').replace(/\./g,'·');X+='<div class="it g" dir="ltr">'+(x.t.has('ins')?x.n+' ← غير ذائب':x.ions.length?fm+' → '+x.ions.map(i=>(i.n>1?i.n:'')+sub(i.b)+cg(i)).join(' + '):x.n+' ← يذوب بلا تأين')+'</div>'});
+X+='<b>٢) تفاعلات الخلط</b>';
+const ks=[...new Set(cf.map(c=>c.k||'ca|so4'))],KP={};cf.forEach(c=>{const k=c.k||'ca|so4';(KP[k]=KP[k]||[]).push(c)});
+X+=ks.length?ks.map(k=>'<div class="it '+(top==2?'r':'y')+'"><span dir="ltr">'+eqs(k,KP[k])+'</span><br>الناتج: '+(PR[k]||'—')+'</div>').join(''):'<div class="it g">لا يحدث تفاعل ترسيبي بين المركبات.</div>';
+const ij=new Map();u.forEach(o=>{if(!o.x.t.has('ins'))o.x.ions.forEach(i=>ij.set(sub(i.b)+cg(i),i.z))});
+X+='<b>٣) الناتج النهائي في المحلول</b><div class="it g">كاتيونات ذائبة: <span dir="ltr">'+[...ij].filter(a=>a[1]>0).map(a=>a[0]).join(' , ')+'</span><br>أنيونات ذائبة: <span dir="ltr">'+[...ij].filter(a=>a[1]<0).map(a=>a[0]).join(' , ')+'</span></div></div>';
+if(meq){const ecT=meq/10,room=S.ecmax-ec,Q=(+$('ar').value||1)*(+$('fl').value||13),TV=+$('tv').value||200;
+ let tH=room>0?ecT*TV/(Q*1000*room)*60:60;tH=Math.ceil(Math.max(tH,30)/5)*5;const r=TV/(tH/60),ecl=ec+ecT*r/(Q*1000),nk=['N','P2O5','K2O'].filter(k=>TT[k]);
+ X+='<div class="card"><h2>برنامج الحقن عبر شبكة الري</h2><div class="it g">التصريف الكلي للشبكة: '+Q.toFixed(1)+' م³/ساعة</div><div class="it y"><b>مدة سحب الخلطة وضخها المرجحة: '+tH+' دقيقة</b>معدل الحقن: '+r.toFixed(0)+' لتر/ساعة، وEC ماء الري أثناء الحقن: '+ecl.toFixed(2)+' dS/م.</div>'+(room<=0?'<div class="it r">EC الماء 2.5 أو أكثر: استخدم ماءً أنقى أو خفّض الجرعة.</div>':'')+(nk.length?'<div class="it g">تركيز ماء الري أثناء الحقن (ملجم/لتر): '+nk.map(k=>sub(k)+' '+(TT[k]*r/(Q*1000)).toFixed(0)).join(' • ')+'</div>':'')+'<ol><li>ماء فقط 10–15 دقيقة لملء الشبكة وتثبيت الضغط.</li><li>الحقن '+tH+' دقيقة.</li><li>غسيل بماء فقط 20–30 دقيقة لتنظيف الأنابيب والنقاطات.</li></ol>'+(top==2?'<small class="lbl">الخلطة متضادة: احقن كل خزان على حدة بالتتابع مع غسيل بالماء بينها.</small>':'')+'</div>'}
+else X+='<div class="it y">أدخل الجرعات (جم/لتر خلطة) لحساب برنامج الحقن.</div>';
+W.forEach(w=>top=Math.max(top,w[0]==2?2:0));
+let fin=cf.length?(top==2?2:1):(W.some(w=>w[0]>0)?1:0);if(fin==0&&unk.length)fin=3;
+let h='<div class="card"><div class="v '+cls[fin]+'">'+(fin==2?'غير قابل للخلط':fin==1?'قابل للخلط بشروط':fin==3?'غير مؤكد: لا توجد بيانات كافية':'متوافق الخلط')+'</div>';
+if(cf.length){h+='<h2>التعارضات</h2>';cf.sort((a,b)=>b.l-a.l).forEach(c=>{h+='<div class="it '+cls[c.l]+'"><b>'+c.a.n+' + '+c.b.n+' ← '+nm[c.l]+'</b>'+c.r+(EQ[c.k||'ca|so4']?'<br><small dir="ltr">'+EQ[c.k||'ca|so4']+'</small>':'')+'</div>'});
+ if(top==2){const tanks=[];u.forEach(o=>{const t=tanks.find(k=>k.every(q=>mx(q.x,o.x,gy)<2));t?t.push(o):tanks.push([o])});
+ h+='<div class="it y"><b>إن خُلطت كلها: يحدث الترسيب أو فقد الفاعلية المذكور أعلاه.</b>الحل: قسّمها إلى '+tanks.length+' خزانات:<ol>'+tanks.map(k=>'<li>'+k.map(q=>q.x.n).join(' + ')+'</li>').join('')+'</ol></div>'}
+}else h+=(unk.length?'':'<div class="it g">لا توجد تعارضات معروفة بين المركبات المختارة.</div>');
+if(unk.length)h+='<h2>غير مؤكد</h2>'+unk.map(s=>'<div class="it u"><b>'+s+'</b>لا توجد بيانات كافية عن توافق هذا الزوج: أجرِ اختبار الجرة قبل الخلط.</div>').join('');
+if(W.length){h+='<h2>تنبيهات</h2>';W.forEach(w=>h+='<div class="it '+cls[w[0]]+'">'+w[1]+'</div>')}
+const pp=u.filter(o=>o.d>0&&o.p>0);if(pp.length){h+='<h2>تركيز العنصر في المحلول</h2>'+pp.map(o=>'<div class="it g">'+o.x.n+': '+(o.d*o.p*10).toFixed(0)+' ملجم/لتر ('+o.x.e+')</div>').join('')}
+const ord=[...u].sort((a,b)=>C[a.x.c][1]-C[b.x.c][1]);
+h+='<h2>ترتيب الخلط الصحيح</h2><ol><li>املأ الخزان 50–70% بالماء مع التقليب المستمر.</li>'+ord.map(o=>'<li>'+o.x.n+'</li>').join('')+'<li>أكمل الحجم بالماء، ثم رش فورًا.</li></ol><small class="lbl">القاعدة: الأحماض ثم المخلبيات والأحماض الأمينية ثم الأسمدة ثم العناصر الصغرى والطحالب ثم الكالسيوم ثم المنظمات والسيليكون، والزيوت والناشرات أخيرًا. أذب كل مركب كاملًا قبل إضافة التالي.</small></div>';
+$('out').innerHTML=h+X;$('out').scrollIntoView({behavior:'smooth'})};
+const tab=n=>[1,2,3].forEach(i=>{$('p'+i).hidden=i!=n;$('t'+i).className=i==n?'on':''});[1,2,3].forEach(i=>$('t'+i).onclick=()=>tab(i));
+const EV=['ec','tp','ar','fl','tv'],fillS=()=>{$('sTh').value=S.theme;$('sFs').value=S.fs;$('sFl').value=S.fl;$('sTv').value=S.tv;$('sAr').value=S.ar;$('sEc').value=S.ecmax;$('sSt').value=S.strict},applyS=()=>{const r=document.documentElement;S.theme=='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',S.theme);document.body.style.zoom=S.fs/100};
+$('fl').value=S.fl;$('tv').value=S.tv;$('ar').value=S.ar;{const E=ST().env||{};EV.forEach(k=>{if(E[k]!=null&&E[k]!=='')$(k).value=E[k]})}
+EV.forEach(k=>$(k).addEventListener('input',save));applyS();fillS();
+$('sSave').onclick=()=>{S.theme=$('sTh').value;S.fs=Math.min(160,Math.max(70,+$('sFs').value||100));S.fl=+$('sFl').value||13;S.tv=+$('sTv').value||200;S.ar=+$('sAr').value||1;S.ecmax=+$('sEc').value||2.5;S.strict=+$('sSt').value;applyS();fillS();$('fl').value=S.fl;$('tv').value=S.tv;$('ar').value=S.ar;save();$('bMsg').textContent='تم حفظ الإعدادات ✔'};
+$('bEx').onclick=()=>{$('bk').value=JSON.stringify(snap());try{navigator.clipboard.writeText($('bk').value)}catch(e){}$('bMsg').textContent='تم التصدير: انسخ النص واحفظه'};
+$('bIm').onclick=()=>{try{const o=JSON.parse($('bk').value);if(!o||typeof o!='object'||!Array.isArray(o.rows))throw 0;S={...DS,...(o.S||{})};rows=o.rows.map(q=>({id:L.findIndex(x=>sid(x)==q.s),d:q.d||'',p:q.p||''}));if(!rows.length)rows=[{id:-1,d:'',p:''}];EV.forEach(k=>{if(o.env&&o.env[k]!=null)$(k).value=o.env[k]});applyS();fillS();draw();save();$('bMsg').textContent='تم الاستيراد ✔'}catch(e){$('bMsg').textContent='النص غير صالح: تأكد من نسخه كاملًا'}};
+let cl=0;$('bClr').onclick=()=>{if(!cl){cl=1;$('bClr').textContent='اضغط مرة أخرى للتأكيد';return}try{localStorage.removeItem('mixdata3')}catch(e){}rows=[{id:-1,d:'',p:''},{id:-1,d:'',p:''}];S={...DS};applyS();fillS();$('ec').value=0.5;$('tp').value=25;$('ar').value=1;$('fl').value=13;$('tv').value=200;draw();cl=0;$('bClr').textContent='مسح كل البيانات المحفوظة';$('bMsg').textContent='تم المسح ✔'};
+draw();
+</script>
+</body>
+</html>
